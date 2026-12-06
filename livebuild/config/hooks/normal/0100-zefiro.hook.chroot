@@ -1,0 +1,28 @@
+#!/bin/sh
+set -e
+
+# --- Locale e fuso (pt_BR) ---
+sed -i 's/^# *pt_BR.UTF-8 UTF-8/pt_BR.UTF-8 UTF-8/' /etc/locale.gen
+grep -q '^pt_BR.UTF-8' /etc/locale.gen || echo 'pt_BR.UTF-8 UTF-8' >> /etc/locale.gen
+locale-gen
+update-locale LANG=pt_BR.UTF-8
+echo "America/Sao_Paulo" > /etc/timezone
+ln -sf /usr/share/zoneinfo/America/Sao_Paulo /etc/localtime
+
+# --- Serviços desnecessários (mask funciona mesmo se a unit não existir) ---
+for u in ModemManager.service avahi-daemon.service avahi-daemon.socket \
+         bluetooth.service cups.service cups.socket cups-browsed.service \
+         apt-daily.timer apt-daily-upgrade.timer man-db.timer \
+         e2scrub_all.timer e2scrub_reap.service \
+         NetworkManager-wait-online.service; do
+  systemctl mask "$u" >/dev/null 2>&1 || true
+done
+
+# --- Identidade ---
+sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="Zéfiro Linux 1.0 (base Debian 13)"/' /usr/lib/os-release || true
+echo "Zéfiro Linux \\n \\l" > /etc/issue
+
+# --- Flathub ---
+flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
+
+exit 0

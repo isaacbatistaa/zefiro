@@ -1,0 +1,37 @@
+# ---------- Base ----------
+sudo locales console-setup keyboard-configuration tzdata bash-completion
+dbus-x11 libpam-systemd polkitd pkexec mate-polkit
+ca-certificates iproute2 iputils-ping usbutils pciutils rfkill xdg-utils xdg-user-dirs
+udisks2 gvfs gvfs-fuse dconf-gsettings-backend
+
+# ---------- Instalador (UEFI + BIOS) ----------
+calamares calamares-settings-debian
+grub-pc-bin grub-efi-amd64-bin grub-efi-amd64-signed shim-signed efibootmgr grub2-common
+os-prober rsync squashfs-tools parted gdisk dosfstools e2fsprogs ntfs-3g cryptsetup
+
+# ---------- Video / X11 (nouveau) ----------
+xserver-xorg-core xserver-xorg-input-libinput xserver-xorg-video-nouveau
+x11-xserver-utils x11-xkb-utils xkb-data libgl1-mesa-dri mesa-utils
+lightdm lightdm-gtk-greeter
+
+# ---------- Xfce enxuto ----------
+xfce4-session xfce4-panel xfce4-settings xfwm4 xfdesktop4 xfce4-appfinder
+xfce4-power-manager xfce4-notifyd xfce4-whiskermenu-plugin xfce4-pulseaudio-plugin
+xfce4-terminal xfce4-screenshooter xfce4-taskmanager
+thunar thunar-volman tumbler mousepad ristretto xarchiver
+adwaita-icon-theme papirus-icon-theme fonts-dejavu fonts-liberation2
+
+# ---------- Audio (PipeWire) ----------
+pipewire-audio pipewire-alsa alsa-utils pavucontrol
+
+# ---------- Rede + firmware ----------
+network-manager network-manager-gnome wpasupplicant
+firmware-realtek firmware-misc-nonfree
+
+# ---------- Apps e utilitários ----------
+firefox-esr firefox-esr-l10n-pt-br
+git curl wget htop inxi fastfetch nano unzip zip p7zip-full
+flatpak xdg-desktop-portal-gtk libfuse2t64
+
+# ---------- Desempenho ----------
+systemd-zram-generator
